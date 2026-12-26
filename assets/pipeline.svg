@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#101B33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/><stop offset="0.5" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="800" rx="18" fill="url(#pbg)"/>
+  <rect x="0" y="0" width="1200" height="4" fill="url(#accent)"/>
+  <text x="600" y="52" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F1F5F9">Alur Pemrosesan Argii Enhance</text>
+  <text x="600" y="76" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#64748B">semua tahap berjalan lokal di perangkat · tanpa upload ke server</text>
+
+  <!-- STAGE 1: source -->
+  <g transform="translate(430,100)">
+    <rect width="340" height="58" rx="14" fill="#0F172A" stroke="#22D3EE" stroke-width="1.6"/>
+    <text x="24" y="26" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#E2E8F0">Video Sumber</text>
+    <text x="24" y="45" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">dipilih dari galeri · MP4/MOV · SDR atau HDR</text>
+  </g>
+  <line x1="600" y1="158" x2="600" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STAGE 2: engine analyze -->
+  <g transform="translate(50,192)">
+    <rect width="1100" height="104" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="24" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#E2E8F0">Engine Rust <tspan fill="#7C8DB5" font-weight="400">(libhidzz_engine · JNI)</tspan> — Analisis &amp; Perencanaan</text>
+    <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5">
+      <rect x="24" y="44" width="340" height="44" rx="10" fill="#0B1220" stroke="#1E293B"/>
+      <text x="40" y="63" fill="#7DD3FC" font-weight="600">Parser MP4</text>
+      <text x="40" y="80" fill="#7C8DB5">moov · stsd · colr · dvcC/dvvC</text>
+      <rect x="380" y="44" width="340" height="44" rx="10" fill="#0B1220" stroke="#1E293B"/>
+      <text x="396" y="63" fill="#7DD3FC" font-weight="600">Scan bitstream paralel</text>
+      <text x="396" y="80" fill="#7C8DB5">RPU Dolby Vision · HDR10+ SEI · frame</text>
+      <rect x="736" y="44" width="340" height="44" rx="10" fill="#0B1220" stroke="#1E293B"/>
+      <text x="752" y="63" fill="#7DD3FC" font-weight="600">Kemampuan perangkat</text>
+      <text x="752" y="80" fill="#7C8DB5">encoder Main10 · surface EGL RGBA1010102</text>
+    </g>
+  </g>
+  <line x1="600" y1="296" x2="600" y2="326" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STAGE 3: backends -->
+  <text x="600" y="350" text-anchor="middle" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#A9B7D6" letter-spacing="1.5">PLANNER MEMILIH BACKEND — 4 JALUR PEMROSESAN</text>
+
+  <g transform="translate(50,366)">
+    <!-- backend 1 -->
+    <rect width="260" height="150" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>
+    <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#7DD3FC">Media3 Transformer</text>
+    <text x="20" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Encode ulang hardware</text>
+    <text x="20" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">MediaCodec (perangkat).</text>
+    <text x="20" y="100" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Cepat &amp; hemat baterai;</text>
+    <text x="20" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">fallback tone-map bila encoder</text>
+    <text x="20" y="136" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">HDR tidak tersedia.</text>
+    <!-- backend 2 -->
+    <g transform="translate(280,0)">
+      <rect width="260" height="150" rx="14" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.6"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#C4B5FD">Pipeline OpenGL ES</text>
+      <text x="20" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Shader GPU + MediaCodec:</text>
+      <text x="20" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">SDR→HDR, grading, LUT 3D.</text>
+      <text x="20" y="100" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Butuh encoder Main10 +</text>
+      <text x="20" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">surface EGL 10-bit;</text>
+      <text x="20" y="136" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">hasil mengikuti pratinjau.</text>
+    </g>
+    <!-- backend 3 -->
+    <g transform="translate(560,0)">
+      <rect width="260" height="150" rx="14" fill="#0F172A" stroke="#EC4899" stroke-width="1.6"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F9A8D4">FFmpeg · x265</text>
+      <text x="20" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Software HEVC Main10 10-bit</text>
+      <text x="20" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">+ LUT tetrahedral + DV RPU.</text>
+      <text x="20" y="100" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Konsisten di semua HP;</text>
+      <text x="20" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">lebih lambat, dipakai untuk</text>
+      <text x="20" y="136" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">jalur Dolby Vision.</text>
+    </g>
+    <!-- backend 4 -->
+    <g transform="translate(840,0)">
+      <rect width="260" height="150" rx="14" fill="#0F172A" stroke="#F59E0B" stroke-width="1.6"/>
+      <text x="20" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#FCD34D">Remux Rust</text>
+      <text x="20" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Salin stream apa adanya</text>
+      <text x="20" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">(lossless, tanpa encode).</text>
+      <text x="20" y="100" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">Paling cepat; satu-satunya</text>
+      <text x="20" y="118" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">cara DV tetap utuh;</text>
+      <text x="20" y="136" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#64748B">codec/resolusi/FPS ikut sumber.</text>
+    </g>
+  </g>
+  <line x1="600" y1="516" x2="600" y2="546" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STAGE 4: finishing -->
+  <g transform="translate(50,550)">
+    <rect width="1100" height="88" rx="14" fill="#0F172A" stroke="#A78BFA" stroke-width="1.6"/>
+    <text x="24" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#E2E8F0">Finishing Kontainer <tspan fill="#7C8DB5" font-weight="400">— oleh engine Rust + libdovi</tspan></text>
+    <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">
+      <text x="24" y="58">• Patch penanda warna colr nclx BT.2020 PQ/HLG (muxer Android tidak menuliskannya)</text>
+      <text x="24" y="76">• Sisipkan dvcC/dvvC + RPU untuk Dolby Vision · nama berkas: Argii_tanggal_jam.mp4</text>
+    </g>
+  </g>
+  <line x1="600" y1="638" x2="600" y2="668" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- STAGE 5: publish + validate -->
+  <g transform="translate(50,672)">
+    <rect x="0" width="540" height="94" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+    <text x="22" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6EE7B7">Publikasi</text>
+    <text x="22" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Galeri (Movies/Argii) via MediaStore,</text>
+    <text x="22" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">atau folder aplikasi · notifikasi progres + batal</text>
+    <rect x="560" width="540" height="94" rx="14" fill="#0F172A" stroke="#34D399" stroke-width="1.6"/>
+    <text x="582" y="30" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6EE7B7">Validator &amp; Laporan</text>
+    <text x="582" y="52" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">Keluaran dibaca ulang: codec, resolusi, FPS,</text>
+    <text x="582" y="70" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7C8DB5">bit depth, format HDR, RPU DV, audio, sync A/V</text>
+  </g>
+</svg>
